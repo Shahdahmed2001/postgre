@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}
+update Track
+{% endblock title %}
+
+{% block content %}
+<h1>update track</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="track">track name:</label>
+    <input type="text" name="track" id="track"value="{{track.name}}"><br><br>
+    {%if track.image%}
+     <label for="">current Image:</label>
+     <img src="{{track.image.url}}" alt="" width="100" height="100"> <br><br>
+    {%endif%}
+    <label for="image">New Image:</label>
+    <input type="file" name="image" id="image"><br><br>
+    <input type="submit" value="update track">
+</form>
+{% endblock content %}

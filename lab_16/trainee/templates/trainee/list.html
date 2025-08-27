@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Tracks Page
+{% endblock %}
+
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainee</title>
+</head>
+<body>
+    <a href="{% url 'inserttrainee' %}">insert_trainee</a>
+    <h1>Trainee List</h1>
+    <!-- <ul>
+        {% for Trainee in trainee %}
+        <li>{{ Trainee.1 }}</li>
+        {% endfor %}
+    </ul> -->
+    <table width="1450px" border="1">
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>Email</th>
+            <th>status</th>
+            <th>track</th>
+            <th>Image</th>
+             <th>action</th>
+        </tr>
+        {% for Trainee in trainee %}
+        <tr>
+            <td>{{ Trainee.id }}</td>
+            <td>{{ Trainee.name }}</td>
+            <td>{{ Trainee.email }}</td>
+            <td>{%if Trainee.status %} active {%else%} inactive {%endif%}</td>
+            <td>{{ Trainee.trackid.track }}</td>
+            <td><img src="{{Trainee.image.url}}" width="100"></td>
+            <td>
+    <a href="{% url 'updatetrainee' Trainee.id %}">update</a>
+    <a href="{% url 'deletetrainee' Trainee.id %}">delete</a>
+    <a href="{% url 'inserttrainee' %}">insert</a>
+</td>
+
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+{% endblock %}

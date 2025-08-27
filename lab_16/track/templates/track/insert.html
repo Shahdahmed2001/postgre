@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Insert Track
+{% endblock title %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="track">Track name:</label>
+    <input type="text" name="track" id="track">
+    <label for="image">Image :</label>
+    <input type="file" name="image" id="image">
+    <input type="submit" value="Submit">
+</form>
+{% endblock content %}

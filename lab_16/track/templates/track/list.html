@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Tracks Page
+{% endblock %}
+
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track</title>
+</head>
+<body>
+     <a href="{% url 'inserttrack' %}">insert_track</a>
+    <img src="{% static 'imgs/image.jpg' %}" alt="image" width="300">
+    
+    <h1>Tracks List</h1>
+    <ul>
+        {% for Track in track %}
+        <li>{{ Track.track }}</li>
+        {% endfor %}
+    </ul>
+
+    <table width="100%" border="1">
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>image</th>
+            <th>status</th>
+            <th>action</th>
+        </tr>
+        {% for Track in track %}
+        <tr>
+            <td>{{ Track.id }}</td>
+            <td>{{ Track.track }}</td>
+           <td>
+    {% if Track.image %}
+        <img src="{{ Track.image.url }}" width="100">
+    {% else %}
+        No Image
+    {% endif %}
+</td>
+ <td>{%if   Track.status %} active {%else%} inactive {%endif%}</td>
+            <td>
+    <a href="{% url 'update' Track.id %}">update</a>
+    <a href="{% url 'delete' Track.id %}">delete</a>
+    <a href="{% url 'inserttrack' %}">insert</a>
+</td>
+
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,28 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Base-Parent{% endblock %}</title>
+</head>
+<body>
+    <h3>{% block header %}header{% endblock %}</h3>
+    <table width="100%" border="1">
+        <tr>
+            <td>
+                <a href="{% url 'alltrainee'%}">All Trainee</a>
+                 <a href="{% url 'alltracks'%}">All Tracks</a>
+            </td>
+        </tr>
+        <tr>
+        <td>
+            {% block content %}
+            content
+            {% endblock %}
+        </td>
+        </tr>
+    </table>
+    <h3>{% block footer %}footer{% endblock %}</h3>
+</body>
+</html>

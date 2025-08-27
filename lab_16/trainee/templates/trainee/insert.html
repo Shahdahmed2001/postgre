@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Insert Trainee
+{% endblock title %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <label for="trname">Trainee name:</label>
+    <input type="text" name="trname" id="trname"><br><br>
+    
+    <label for="trtrack">Track:</label>
+    <select name="trtrack" id="trtrack">
+        {% for Track in track %}
+        <option value="{{Track.id}}">{{Track.track}}</option>
+        {% endfor %}
+    </select><br><br>
+    
+    <label for="trmail">Email:</label>
+    <input type="email" name="trmail" id="trmail"><br><br>
+    
+    <label for="trimage">Image:</label>
+    <input type="file" name="trimage" id="trimage"><br><br>
+    
+    <input type="submit" value="Insert Trainee">
+</form>
+{% endblock content %}
